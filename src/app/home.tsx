@@ -19,6 +19,8 @@ export default function HomeScreen() {
   const [contentHeight, setContentHeight] = useState(0);
   const [boxHeight, setBoxHeight] = useState(0);
 
+  const canScroll = boxHeight > 0 && contentHeight > boxHeight + 1;
+
   // cart count update
   useFocusEffect(
     useCallback(() => {
@@ -139,6 +141,7 @@ export default function HomeScreen() {
                 <ScrollView
                   style={{ flex: 1 }}
                   nestedScrollEnabled
+                  scrollEnabled={canScroll}
                   showsVerticalScrollIndicator={false}
                   scrollEventThrottle={16}
                   onScroll={(e) => setScrollY(e.nativeEvent.contentOffset.y)}
@@ -189,7 +192,7 @@ export default function HomeScreen() {
                 </ScrollView>
 
                 {/* Our own scroll bar: a light track with a dark green thumb */}
-                {contentHeight > boxHeight && boxHeight > 0 && (
+                {canScroll && ( 
                   <View
                     style={{
                       width: 10,
