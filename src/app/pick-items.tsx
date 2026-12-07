@@ -128,13 +128,33 @@ const visibleProducts = showSummary
               : "Select the products you buy often."}
           </Text>
 
-          {!showSummary && (
+          <Pressable
+            onPress={() => router.push({ pathname: "/help", params: { from: "pick-items" } })}
+            accessibilityLabel="Tap for help"
+            style={{
+              alignItems: "center",
+              marginLeft: 12,
+            }}
+          >
             <Image
               source={require("../../assets/images/mascot.png")}
-              style={{ width: 64, height: 64, marginLeft: 12 }}
+              style={{
+                width: 64,
+                height: 64,
+              }}
               resizeMode="contain"
             />
-          )}
+            <Text
+              style={{
+                fontSize: 18,
+                fontWeight: "bold",
+                color: "#173F27",
+                marginTop: 4,
+              }}
+            >
+              Tap for help
+            </Text>
+          </Pressable>
         </View>
       </View>
 
