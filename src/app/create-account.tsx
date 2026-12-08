@@ -4,6 +4,7 @@ import { router } from "expo-router";
 import { useState } from "react";
 import { Image, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { setCurrentUser } from "../api/user";
 
 export default function CreateAccountScreen() {
   const insets = useSafeAreaInsets();
@@ -32,6 +33,7 @@ export default function CreateAccountScreen() {
 
     const account = { username: username.trim(), password: password };
     await AsyncStorage.setItem("account", JSON.stringify(account));
+    await setCurrentUser(account.username);
     router.push("/account-setup");
   }
 

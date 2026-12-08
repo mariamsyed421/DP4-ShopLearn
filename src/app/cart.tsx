@@ -156,14 +156,21 @@ export default function CartScreen() {
       {/* Mascot + help */}
       <Pressable
         onPress={() => router.push({ pathname: "/help", params: { from: "cart" } })}
+        accessibilityLabel= "Tap for help"
         className="flex-row items-end px-6"
         style={{ paddingBottom: insets.bottom + 16 }}
       >
+      <View className="items-center">
         <Image
           source={require("../../assets/images/mascot.png")}
           style={{ width: 90, height: 105 }}
           resizeMode="contain"
         />
+        <Text className="text-[18px] font-bold text-[#173F27] -mt-2">
+          Tap for help
+        </Text>
+      </View>
+      
         <View className="flex-1 ml-3 mb-2 bg-[#DCEFD8] border-2 border-[#97CB91] rounded-2xl px-4 py-4">
           <Text className="text-[18px] font-medium text-center text-[#173F27]">
             {isEmpty ? "Need help finding items?" : "Need help with your cart?"}

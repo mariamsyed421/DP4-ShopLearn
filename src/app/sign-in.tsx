@@ -4,6 +4,7 @@ import { router } from "expo-router";
 import { useState } from "react";
 import { Image, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { setCurrentUser } from "../api/user";
 
 export default function SignInScreen() {
   const insets = useSafeAreaInsets();
@@ -25,6 +26,7 @@ export default function SignInScreen() {
 
     // Demo account 
     if (username.trim() === "demo" && password === "demo123") {
+      await setCurrentUser("demo");
       router.push("/home");
       return;
     }
@@ -34,6 +36,7 @@ export default function SignInScreen() {
     if (saved) {
       const account = JSON.parse(saved);
       if (account.username === username.trim() && account.password === password) {
+        await setCurrentUser(account.username);
         router.push("/home");
         return;
       }

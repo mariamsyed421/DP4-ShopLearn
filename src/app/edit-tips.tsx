@@ -152,15 +152,33 @@ export default function EditTipsScreen() {
             </Text>
 
             {/* Mascot */}
-            <Image
-              source={require("../../assets/images/mascot.png")}
+            <Pressable
+              onPress={() => router.push({ pathname: "/help", params: { from: "edit-tips" } })}
+              accessibilityLabel="Tap for help"
               style={{
-                width: 90,
-                height: 90,
+                alignItems: "center",
                 marginLeft: 8,
               }}
-              resizeMode="contain"
-            />
+            >
+              <Image
+                source={require("../../assets/images/mascot.png")}
+                style={{
+                  width: 90,
+                  height: 90,
+                }}
+                resizeMode="contain"
+              />
+              <Text
+                style={{
+                  fontSize: 18,
+                  fontWeight: "bold",
+                  color: "#173F27",
+                  marginTop: 4,
+                }}
+              >
+                Tap for help
+              </Text>
+            </Pressable>
           </View>
 
           <Text

@@ -83,15 +83,35 @@ export default function AccountSetupScreen() {
               Set up what you would like, or skip and use the default settings.
             </Text>
 
+            <Pressable
+              onPress={() => router.push({ pathname: "/help", params: { from: "account-setup" } })}
+              accessibilityLabel="Tap for help"
+              style={{
+                alignItems: "center",
+                marginLeft: 8,
+              }}
+            >
+
             <Image
               source={require("../../assets/images/mascot.png")}
               style={{
                 width: 90,
                 height: 90,
-                marginLeft: 8,
               }}
               resizeMode="contain"
             />
+            <Text
+              style={{
+                fontSize: 18,
+                fontWeight: "bold",
+                color: "#173F27",
+                marginTop: -8,
+              }}
+            >
+              Tap for help
+            </Text>
+          </Pressable>
+
           </View>
 
           <View style={{ marginTop: 30 }}>
@@ -171,7 +191,7 @@ export default function AccountSetupScreen() {
             <Pressable
               onPress={() => router.push("/setup-complete")}
               style={{
-                backgroundColor: "#6AAA50",
+                backgroundColor: "#2F7A3A",
                 width: "100%",
                 paddingVertical: 15,
                 borderRadius: 15,
@@ -194,7 +214,7 @@ export default function AccountSetupScreen() {
               onPress={() => router.push("/setup-complete")}
               style={{
                 borderWidth: 2,
-                borderColor: "#6AAA50",
+                borderColor: "#2F7A3A",
                 width: "100%",
                 paddingVertical: 12,
                 borderRadius: 15,
@@ -203,7 +223,7 @@ export default function AccountSetupScreen() {
             >
               <Text
                 style={{
-                  color: "#5C9F4B",
+                  color: "#2F7A3A",
                   fontSize: textSize === "small" ? 15 : textSize === "large" ? 19 : 17,
                   fontWeight: "bold",
                   textAlign: "center",
