@@ -267,6 +267,8 @@ export default function SearchScreen() {
               onSubmitEditing={handleTypedSearch}
               autoCapitalize="none"
               autoCorrect={false}
+              textContentType="none"
+              autoComplete="off"
               className="w-full h-[56px] text-[18px] text-[#173F27] bg-white border-2 border-[#2F7A3A] rounded-full px-5"
             />
             <Pressable

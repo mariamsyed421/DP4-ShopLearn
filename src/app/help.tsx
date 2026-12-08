@@ -65,7 +65,7 @@ const otherAnswers = [
   {
     title: "Signing out",
     words: ["sign out", "log out", "logout"],
-    answer: "On Home, tap Sign out at the bottom. Then tap Sign out again to confirm.",
+    answer: "On Home, tap Account settings. Tap Sign out at the bottom, then tap Sign out again to confirm.",
   },
   {
     title: "Past orders",
@@ -290,6 +290,8 @@ export default function HelpScreen() {
             returnKeyType="search"
             autoCapitalize="none"
             autoCorrect={false}
+            textContentType="none"
+            autoComplete="off"
             className="flex-1 h-full text-[18px] text-[#173F27] ml-2"
           />
         </View>
