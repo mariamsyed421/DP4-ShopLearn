@@ -2,7 +2,7 @@ import { Ionicons } from "@expo/vector-icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router, useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
-import { Alert, Image, Pressable, ScrollView, Text, View } from "react-native";
+import { Image, Pressable, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { products } from "../data/products";
 
@@ -56,12 +56,12 @@ export default function HomeScreen() {
   }
 
   // ask before signing out
-  function handleSignOut() {
+  /*function handleSignOut() {
     Alert.alert("Sign out?", "Are you sure you want to sign out?", [
       { text: "Cancel", style: "cancel" },
       { text: "Sign out", style: "destructive", onPress: () => router.replace("/") },
     ]);
-  }
+  }*/
 
   const usualProducts = products.filter((p) => usualIds.includes(p.id));
 
@@ -235,10 +235,11 @@ export default function HomeScreen() {
           >
             <Text className="text-[20px] font-bold text-[#2F7A3A]">Account settings</Text>
           </Pressable>
-
-          <Pressable onPress={handleSignOut} hitSlop={8}>
-            <Text className="text-[18px] font-bold underline text-[#2F7A3A]">Sign out</Text>
-          </Pressable>
+          
+          {/* <Pressable onPress={handleSignOut} hitSlop={8}> */}
+            {/* <Text className="text-[18px] font-bold underline text-[#2F7A3A]">Sign out</Text> */}
+          {/* </Pressable>  */}
+          
         </View>
       </ScrollView>
 
