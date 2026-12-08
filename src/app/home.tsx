@@ -75,23 +75,23 @@ export default function HomeScreen() {
       >
         <View>
           {/* Header */}
-          <View className="h-[44px] items-center justify-center">
+          <View className="h-[60px] items-center justify-center">
             <Text className="text-[32px] font-bold text-[#173F27]">Home</Text>
             {/* Past orders */}
             <Pressable
               onPress={() => router.push("/past-orders")}
-              className="absolute left-6 flex-row items-center h-[44px] px-4 rounded-full gap-2 bg-[#DCEFD8]"
+              className="absolute left-6 flex-row items-center h-[60px] px-4 rounded-full gap-2 bg-[#DCEFD8]"
             >
-              <Ionicons name="receipt-outline" size={22} color="#173F27" />
-              <Text className="text-[18px] font-bold text-[#173F27]">Orders</Text>
+              <Ionicons name="receipt-outline" size={26} color="#173F27" />
+              <Text className="text-[20px] font-bold text-[#173F27]">Orders</Text>
             </Pressable>
             <Pressable
               onPress={() => router.push("/cart")}
-              className="absolute right-6 flex-row items-center h-[44px] px-4 rounded-full gap-2 bg-[#DCEFD8]"
+              className="absolute right-6 flex-row items-center h-[60px] px-4 rounded-full gap-2 bg-[#DCEFD8]"
               hitSlop={8}
             >
-              <Ionicons name="cart-outline" size={22} color="#173F27" />
-              <Text className="text-[18px] font-bold text-[#173F27]">Cart</Text>
+              <Ionicons name="cart-outline" size={26} color="#173F27" />
+              <Text className="text-[20px] font-bold text-[#173F27]">Cart</Text>
               {/* Count badge  */}
               {cartCount > 0 && (
                 <View className="w-6 h-6 rounded-full items-center justify-center bg-[#2F7A3A]">

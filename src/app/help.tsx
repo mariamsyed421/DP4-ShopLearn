@@ -9,7 +9,7 @@ import {
 } from "expo-audio";
 import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
-import { Alert, Image, Pressable, ScrollView, Text, View } from "react-native";
+import { Alert, Image, Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { sendRecording } from "../api/speech_text";
 import { loadTips, SavedTip } from "../data/tips";
@@ -44,6 +44,11 @@ const builtInTips = [
     name: "Buying your usual items",
     steps: "1. On Home, find Your usual items.\n2. Tap Add next to the item you want.\n3. Tap Cart at the top when you are ready to check out.",
   },
+  {
+    id: "account",
+    name: "Creating an account",
+    steps: "1. Type a username you will remember.\n2. Type a password, then type it again to check it.\n3. Tap Show passwords if you want to see what you typed.\n4. Tap Create account.",
+  },
 ];
 
 // Words that point to each tip. Whichever tip has the most matching words wins.
@@ -52,6 +57,7 @@ const tipWords: Record<string, string[]> = {
   addcart: ["add to cart", "add to my cart", "add an item", "adding", "add", "quantity"],
   search: ["search", "find", "look for", "looking for"],
   reorder: ["usual", "reorder", "re-order", "again", "favorite", "regular"],
+  account: ["account", "sign up", "username", "password"],
 };
 
 // Questions that do not have a recorded tip, but we still know the answer
@@ -84,6 +90,7 @@ export default function HelpScreen() {
   const [matchedId, setMatchedId] = useState(""); // the tip we found for what the person asked
   const [helpMessage, setHelpMessage] = useState(""); // what the mascot tells the person
   const [otherAnswer, setOtherAnswer] = useState<{ title: string; answer: string } | null>(null);
+  const [searchText, setSearchText] = useState(""); // what the person typed in the search bar
 
   const recorder = useAudioRecorder(RecordingPresets.HIGH_QUALITY);
 
@@ -94,6 +101,7 @@ export default function HelpScreen() {
   if (from === "home") suggestedId = "reorder";
   if (from === "product") suggestedId = "addcart";
   if (from === "cart" || from === "payment") suggestedId = "checkout";
+  if (from === "create-account") suggestedId = "account";
 
   useEffect(() => {
     loadSettings();
@@ -247,6 +255,11 @@ export default function HelpScreen() {
     }
   }
 
+  // tips that match what they typed (name or steps)
+  const shownTips = tips.filter((tip) =>
+    `${tip.name} ${tip.steps || ""}`.toLowerCase().includes(searchText.trim().toLowerCase())
+  );
+
   return (
     <View className="flex-1 bg-white">
       {/* Header */}
@@ -267,6 +280,19 @@ export default function HelpScreen() {
           />
         </View>
         <Text className="text-[32px] font-bold text-center text-[#173F27] -mt-2">Help</Text>
+        <View className="flex-row items-center w-full h-[56px] bg-white border-2 border-[#2F7A3A] rounded-full px-5 mt-3">
+          <Ionicons name="search" size={22} color="#2F7A3A" />
+          <TextInput
+            value={searchText}
+            onChangeText={setSearchText}
+            placeholder="Tap to search tips"
+            placeholderTextColor="#5E7A66"
+            returnKeyType="search"
+            autoCapitalize="none"
+            autoCorrect={false}
+            className="flex-1 h-full text-[18px] text-[#173F27] ml-2"
+          />
+        </View>
       </View>
 
       <ScrollView className="flex-1" contentContainerClassName="px-6 pt-8 pb-4">
@@ -284,7 +310,7 @@ export default function HelpScreen() {
           </View>
         )}
 
-        {[...tips]
+        {[...shownTips]
           .sort((a, b) => (b.id === matchedId ? 1 : 0) - (a.id === matchedId ? 1 : 0))
           .map((tip) => (
           <View key={tip.id} className="mb-4">
@@ -327,6 +353,12 @@ export default function HelpScreen() {
             )}
           </View>
         ))}
+
+        {shownTips.length === 0 && (
+          <Text className="text-[20px] font-semibold text-center text-[#173F27] mt-4">
+            No tips found. Try another word or tap the microphone.
+          </Text>
+        )}
 
       </ScrollView>
 
