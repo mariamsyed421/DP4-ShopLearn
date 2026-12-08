@@ -101,25 +101,25 @@ export default function OrderPlacedScreen() {
 
           {/* Order summary */}
           <View className="flex-1 bg-white rounded-2xl p-4 mt-4" style={{ minHeight: 150 }}>
-            <View className="flex-row items-baseline mb-2">
-              <Text className="text-[20px] font-bold text-[#173F27]">Order summary</Text>
+            <View className="flex-row flex-wrap items-baseline mb-2">
+              <Text className="text-[26px] font-bold text-[#173F27]">Order summary</Text>
               {items.length > 2 && (
-                <Text className="text-[16px] text-[#173F27] ml-2">(scroll to see more)</Text>
+                <Text className="text-[18px] text-[#173F27] ml-2">(scroll to see more)</Text>
               )}
             </View>
 
             {/* the list uses the space that is left and scrolls if there are a lot of items */}
             <ScrollView style={{ flex: 1 }} nestedScrollEnabled>
               {items.map((item) => (
-                <View key={item.product.id} className="flex-row items-center py-2">
-                  <Image source={item.product.image} style={{ width: 40, height: 52 }} resizeMode="contain" />
+                <View key={item.product.id} className="flex-row items-center py-3">
+                  <Image source={item.product.image} style={{ width: 48, height: 62 }} resizeMode="contain" />
                   <View className="flex-1 ml-3">
-                    <Text className="text-[18px] font-semibold text-[#173F27]">{item.product.name}</Text>
-                    <Text className="text-[16px] text-[#173F27]">
+                    <Text className="text-[22px] font-semibold text-[#173F27]">{item.product.name}</Text>
+                    <Text className="text-[20px] text-[#173F27]">
                       {item.quantity} x ${item.product.price.toFixed(2)}
                     </Text>
                   </View>
-                  <Text className="text-[18px] font-bold text-[#173F27]">
+                  <Text className="text-[22px] font-bold text-[#173F27]">
                     ${(item.product.price * item.quantity).toFixed(2)}
                   </Text>
                 </View>
@@ -128,8 +128,8 @@ export default function OrderPlacedScreen() {
 
             {/* Total */}
             <View className="flex-row justify-between border-t-2 border-[#8BC585] pt-3 mt-2">
-              <Text className="text-[20px] font-bold text-[#173F27]">Total</Text>
-              <Text className="text-[20px] font-bold text-[#173F27]">${total.toFixed(2)}</Text>
+              <Text className="text-[28px] font-bold text-[#173F27]">Total</Text>
+              <Text className="text-[28px] font-bold text-[#173F27]">${total.toFixed(2)}</Text>
             </View>
           </View>
         </View>

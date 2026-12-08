@@ -4,6 +4,7 @@ import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import { Alert, Image, Pressable, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { getOrdersKey } from "../api/user";
 import { products } from "../data/products";
 
 type Order = { date: string; cartIds: string[]; total: number };
@@ -15,7 +16,9 @@ export default function PastOrdersScreen() {
   // Load past orders
   useEffect(() => {
     async function load() {
-      const saved = await AsyncStorage.getItem("orders");
+      // only the signed in user's orders
+      const ordersKey = await getOrdersKey();
+      const saved = await AsyncStorage.getItem(ordersKey);
       setOrders(saved ? JSON.parse(saved) : []);
     }
     load();
@@ -31,7 +34,7 @@ export default function PastOrdersScreen() {
         onPress: async () => {
           const newOrders = orders.filter((_, i) => i !== index);
           setOrders(newOrders);
-          await AsyncStorage.setItem("orders", JSON.stringify(newOrders));
+          await AsyncStorage.setItem(await getOrdersKey(), JSON.stringify(newOrders));
         },
       },
     ]);

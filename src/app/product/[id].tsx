@@ -4,6 +4,7 @@ import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
 import { useCallback, useState } from "react";
 import { Image, Pressable, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import ProductFactsSection from "../../components/ProductFactsSection";
 import { products } from "../../data/products";
 
 export default function ProductScreen() {
@@ -95,21 +96,26 @@ export default function ProductScreen() {
         <Text className="text-[18px] font-semibold text-[#173F27] mt-6">{product.description}</Text>
         <Text className="text-[18px] font-semibold text-[#173F27] mt-4">{product.servings}</Text>
 
+        {/* nutrition, allergen and drug facts dropdowns (only if the product has them) */}
+        <ProductFactsSection facts={product.facts} />
+
         {/* Mascot */}
         <Pressable
           onPress={() => router.push({ pathname: "/help", params: { from: "product" } })}
+          accessibilityLabel="Tap for help"
           className="flex-row items-center mt-8"
         >
-          <Image
-            source={require("../../../assets/images/mascot.png")}
-            style={{ width: 80, height: 95 }}
-            resizeMode="contain"
-          />
+          {/* Tap for help under the mascot to match the home screen */}
+          <View className="items-center">
+            <Image
+              source={require("../../../assets/images/mascot.png")}
+              style={{ width: 80, height: 95 }}
+              resizeMode="contain"
+            />
+            <Text className="text-[18px] font-bold text-[#173F27] -mt-1">Tap for help</Text>
+          </View>
           <View className="flex-1 ml-4 bg-[#DCEFD8] border-2 border-[#97CB91] rounded-2xl px-4 py-4">
-            <Text className="text-[18px] font-semibold text-[#173F27]">
-        
-              Questions about this item?{"\n"}Tap me for help
-            </Text>
+            <Text className="text-[18px] font-semibold text-[#173F27]">Questions about this item?</Text>
           </View>
         </Pressable>
 
