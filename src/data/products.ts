@@ -1,3 +1,5 @@
+import { ProductFacts, productFacts } from "./facts";
+
 export type Product = {
   id: string;
   name: string;
@@ -8,6 +10,7 @@ export type Product = {
   price: number; //keep this as like 3.4 so we can total up the cart price 
   category: string; //grocery, health, household, or other
   image: any;
+  facts?: ProductFacts; //nutrition, allergens, or drug facts (only some products have these, see facts.ts)
 };
 
 export const products: Product[] = [
@@ -474,3 +477,8 @@ export const products: Product[] = [
     image: require("../../assets/images/umbrella.png"),
   }
 ];
+
+// add the facts from facts.ts to the products that have them
+products.forEach((p) => {
+  p.facts = productFacts[p.id];
+});

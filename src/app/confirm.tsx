@@ -4,6 +4,7 @@ import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import { Image, Pressable, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { getOrdersKey } from "../api/user";
 import { moneyToWords, readbackIsOn, speak, stopSpeaking } from "../api/voice";
 import { defaultPayment, Payment } from "../data/payment";
 import { products } from "../data/products";
@@ -70,11 +71,12 @@ export default function ConfirmScreen() {
     if (items.length === 0) return;
     // save the order so the next screen can show the summary
     await AsyncStorage.setItem("lastOrder", JSON.stringify({ cartIds, total }));
-    // add this order to the past orders list
-    const savedOrders = await AsyncStorage.getItem("orders");
+    // add this order to the past orders for whoever is signed in
+    const ordersKey = await getOrdersKey();
+    const savedOrders = await AsyncStorage.getItem(ordersKey);
     const orders = savedOrders ? JSON.parse(savedOrders) : [];
     const newOrder = { date: new Date().toISOString(), cartIds, total };
-    await AsyncStorage.setItem("orders", JSON.stringify([newOrder, ...orders]));
+    await AsyncStorage.setItem(ordersKey, JSON.stringify([newOrder, ...orders]));
     await AsyncStorage.removeItem("cart");
     router.replace(`/order-placed?id=${items[0].product.id}`);
   }
@@ -123,25 +125,25 @@ export default function ConfirmScreen() {
         <View className="flex-1 px-6 pt-6">
           {/* Order summary */}
           <View className="flex-1 bg-white rounded-2xl p-4" style={{ minHeight: 150 }}>
-            <View className="flex-row items-baseline mb-2">
-              <Text className="text-[20px] font-bold text-[#173F27]">Order summary</Text>
+            <View className="flex-row flex-wrap items-baseline mb-2">
+              <Text className="text-[26px] font-bold text-[#173F27]">Order summary</Text>
               {items.length > 2 && (
-                <Text className="text-[16px] text-[#173F27] ml-2">(scroll to see more)</Text>
+                <Text className="text-[18px] text-[#173F27] ml-2">(scroll to see more)</Text>
               )}
             </View>
 
             {/* the list uses the space that is left and scrolls if there are a lot of items */}
             <ScrollView style={{ flex: 1 }} nestedScrollEnabled>
               {items.map((item) => (
-                <View key={item.product.id} className="flex-row items-center py-2">
-                  <Image source={item.product.image} style={{ width: 40, height: 52 }} resizeMode="contain" />
+                <View key={item.product.id} className="flex-row items-center py-3">
+                  <Image source={item.product.image} style={{ width: 48, height: 62 }} resizeMode="contain" />
                   <View className="flex-1 ml-3">
-                    <Text className="text-[18px] font-semibold text-[#173F27]">{item.product.name}</Text>
-                    <Text className="text-[16px] text-[#173F27]">
+                    <Text className="text-[22px] font-semibold text-[#173F27]">{item.product.name}</Text>
+                    <Text className="text-[20px] text-[#173F27]">
                       {item.quantity} x ${item.product.price.toFixed(2)}
                     </Text>
                   </View>
-                  <Text className="text-[18px] font-bold text-[#173F27]">
+                  <Text className="text-[22px] font-bold text-[#173F27]">
                     ${(item.product.price * item.quantity).toFixed(2)}
                   </Text>
                 </View>
@@ -150,16 +152,16 @@ export default function ConfirmScreen() {
 
             {/* Total */}
             <View className="flex-row justify-between border-t-2 border-[#8BC585] pt-3 mt-2">
-              <Text className="text-[20px] font-bold text-[#173F27]">Total</Text>
-              <Text className="text-[20px] font-bold text-[#173F27]">${total.toFixed(2)}</Text>
+              <Text className="text-[28px] font-bold text-[#173F27]">Total</Text>
+              <Text className="text-[28px] font-bold text-[#173F27]">${total.toFixed(2)}</Text>
             </View>
           </View>
 
           {/* Card and address */}
-          <Text className="text-[18px] text-[#173F27] mt-4">
+          <Text className="text-[22px] text-[#173F27] mt-4">
             <Text className="font-bold">Card:</Text> Ending in {lastFour}
           </Text>
-          <Text className="text-[18px] text-[#173F27] mt-2">
+          <Text className="text-[22px] text-[#173F27] mt-2">
             <Text className="font-bold">Delivery address:</Text> {payment.address}
           </Text>
         </View>
