@@ -101,7 +101,7 @@ export default function HelpScreen() {
   if (from === "home") suggestedId = "reorder";
   if (from === "product") suggestedId = "addcart";
   if (from === "cart" || from === "payment") suggestedId = "checkout";
-  if (from === "create-account") suggestedId = "account";
+  if (from === "create-account" || from === "account-setup") suggestedId = "account";
 
   useEffect(() => {
     loadSettings();
