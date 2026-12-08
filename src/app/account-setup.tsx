@@ -1,7 +1,7 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router, useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
-import { Image, Pressable, ScrollView, Text, View } from "react-native";
+import { Alert, Image, Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function AccountSetupScreen() {
@@ -20,7 +20,12 @@ export default function AccountSetupScreen() {
       setTextSize(data.textSize || "medium");
     }
   }
-
+  function handleSignOut() {
+    Alert.alert("Sign out?", "Are you sure you want to sign out?", [
+      { text: "Cancel", style: "cancel" },
+      { text: "Sign out", style: "destructive", onPress: () => router.replace("/") },
+    ]);
+  }
   const headingSize = textSize === "small" ? 18 : textSize === "large" ? 23 : 20;
   const buttonSize = textSize === "small" ? 19 : textSize === "large" ? 24 : 21;
 
@@ -232,6 +237,10 @@ export default function AccountSetupScreen() {
                 Skip and use default{"\n"}
                 settings
               </Text>
+            </Pressable>
+             <Pressable onPress={handleSignOut} hitSlop={8}>
+            <Text className="mt-4 text-[18px] font-bold underline text-[#2F7A3A] mt-4"
+              style={{textAlign: "center", paddingVertical:12}}>Sign out</Text>
             </Pressable>
           </View>
         </ScrollView>
