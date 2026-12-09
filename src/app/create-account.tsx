@@ -106,6 +106,7 @@ export default function CreateAccountScreen() {
                 setPasswordError("");
               }}
               secureTextEntry={!showPasswords}
+              textContentType="oneTimeCode"
               autoCapitalize="none"
               autoCorrect={false}
               className={`h-[56px] text-[18px] text-[#173F27] bg-white rounded-full px-5 border-2 ${
@@ -125,6 +126,7 @@ export default function CreateAccountScreen() {
                 setConfirmError("");
               }}
               secureTextEntry={!showPasswords}
+              textContentType="oneTimeCode"
               autoCapitalize="none"
               autoCorrect={false}
               className={`h-[56px] text-[18px] text-[#173F27] bg-white rounded-full px-5 border-2 ${
