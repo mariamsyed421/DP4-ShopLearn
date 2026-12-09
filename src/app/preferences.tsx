@@ -3,6 +3,7 @@ import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import { Image, Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { userKey } from "../api/user";
 
 export default function PreferencesScreen() {
   const [textSize, setTextSize] = useState("medium");
@@ -14,7 +15,7 @@ export default function PreferencesScreen() {
   }, []);
 
   async function getSavedSettings() {
-    const saved = await AsyncStorage.getItem("preferences");
+    const saved = await AsyncStorage.getItem(await userKey("preferences"));
 
     if (saved) {
       const data = JSON.parse(saved);
@@ -32,7 +33,7 @@ export default function PreferencesScreen() {
       voiceSpeed: voiceSpeed,
     };
 
-    await AsyncStorage.setItem("preferences", JSON.stringify(settings));
+    await AsyncStorage.setItem(await userKey("preferences"), JSON.stringify(settings));
 
     (router.canGoBack() ? router.back() : router.replace("/account-setup"));
   }

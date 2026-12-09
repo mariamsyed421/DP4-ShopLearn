@@ -3,6 +3,7 @@ import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import { Image, Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { userKey } from "../api/user";
 
 export default function SetupCompleteScreen() {
   const [textSize, setTextSize] = useState("medium");
@@ -15,9 +16,9 @@ export default function SetupCompleteScreen() {
   }, []);
 
   async function loadSettings() {
-    const savedPrefs = await AsyncStorage.getItem("preferences");
-    const savedUsual = await AsyncStorage.getItem("usualItems");
-    const savedTips = await AsyncStorage.getItem("customTips");
+    const savedPrefs = await AsyncStorage.getItem(await userKey("preferences"));
+    const savedUsual = await AsyncStorage.getItem(await userKey("usualItems"));
+    const savedTips = await AsyncStorage.getItem(await userKey("customTips"));
 
     if (savedPrefs) {
       const data = JSON.parse(savedPrefs);
@@ -65,14 +66,21 @@ export default function SetupCompleteScreen() {
               marginTop: 10,
             }}
           >
-            <Image
-              source={require("../../assets/images/mascot.png")}
-              style={{
-                width: 240,
-                height: 230,
-              }}
-              resizeMode="contain"
-            />
+            <Pressable
+              onPress={() => router.push({ pathname: "/help", params: { from: "setup-complete" } })}
+              accessibilityLabel="Tap for help"
+              style={{ alignItems: "center" }}
+            >
+              <Image
+                source={require("../../assets/images/mascot.png")}
+                style={{
+                  width: 240,
+                  height: 230,
+                }}
+                resizeMode="contain"
+              />
+              <Text style={{ fontSize: 18, fontWeight: "bold", color: "#173F27", marginTop: -8 }}>Tap for help</Text>
+            </Pressable>
           </View>
 
           <View

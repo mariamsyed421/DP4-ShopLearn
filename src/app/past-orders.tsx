@@ -4,7 +4,7 @@ import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import { Alert, Image, Pressable, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { getOrdersKey } from "../api/user";
+import { getOrdersKey, userKey } from "../api/user";
 import { products } from "../data/products";
 
 type Order = { date: string; cartIds: string[]; total: number };
@@ -42,10 +42,10 @@ export default function PastOrdersScreen() {
 
   // put everything from this order back in the cart, then open the cart
   async function reorder(order: Order) {
-    const savedCart = await AsyncStorage.getItem("cart");
+    const savedCart = await AsyncStorage.getItem(await userKey("cart"));
     const cart: string[] = savedCart ? JSON.parse(savedCart) : [];
     const newCart = [...cart, ...order.cartIds];
-    await AsyncStorage.setItem("cart", JSON.stringify(newCart));
+    await AsyncStorage.setItem(await userKey("cart"), JSON.stringify(newCart));
     router.push("/cart");
   }
 
@@ -66,11 +66,18 @@ export default function PastOrdersScreen() {
       {orders.length === 0 ? (
         // Empty state
         <View className="flex-1 items-center pt-12 px-6">
-          <Image
-            source={require("../../assets/images/mascot.png")}
-            style={{ width: 140, height: 170 }}
-            resizeMode="contain"
-          />
+          <Pressable
+            onPress={() => router.push({ pathname: "/help", params: { from: "past-orders" } })}
+            accessibilityLabel="Tap for help"
+            className="items-center"
+          >
+            <Image
+              source={require("../../assets/images/mascot.png")}
+              style={{ width: 140, height: 170 }}
+              resizeMode="contain"
+            />
+            <Text className="text-[18px] font-bold text-[#173F27] -mt-2">Tap for help</Text>
+          </Pressable>
           <Text className="text-[34px] font-bold text-[#173F27] mt-4">No orders yet</Text>
           <Text className="text-[22px] font-semibold text-[#2F7A3A] mt-2">
             Your orders will show up here.

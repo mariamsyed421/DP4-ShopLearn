@@ -4,6 +4,7 @@ import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import { Image, Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { userKey } from "../api/user";
 
 export default function TipsScreen() {
   const [textSize, setTextSize] = useState("medium");
@@ -13,7 +14,7 @@ export default function TipsScreen() {
   }, []);
 
   async function loadTextSize() {
-    const saved = await AsyncStorage.getItem("preferences");
+    const saved = await AsyncStorage.getItem(await userKey("preferences"));
     if (saved) {
       const data = JSON.parse(saved);
       setTextSize(data.textSize || "medium");

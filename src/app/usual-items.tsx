@@ -4,6 +4,7 @@ import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { userKey } from "../api/user";
 
 
 const colors = {
@@ -30,7 +31,7 @@ export default function UsualItemsScreen() {
   }, []);
 
   async function loadTextSize() {
-    const saved = await AsyncStorage.getItem("preferences");
+    const saved = await AsyncStorage.getItem(await userKey("preferences"));
     if (saved) {
       const data = JSON.parse(saved);
       setTextSize(data.textSize || "medium");

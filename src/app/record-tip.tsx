@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { Alert, Image, Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { loadTips, saveTips } from "../data/tips";
+import { userKey } from "../api/user";
 
 export default function RecordTipScreen() {
   const params = useLocalSearchParams<{ type: string; id: string }>();
@@ -54,7 +55,7 @@ export default function RecordTipScreen() {
   }, []);
 
   async function loadSettings() {
-    const savedPrefs = await AsyncStorage.getItem("preferences");
+    const savedPrefs = await AsyncStorage.getItem(await userKey("preferences"));
     if (savedPrefs) {
       const data = JSON.parse(savedPrefs);
       setTextSize(data.textSize || "medium");

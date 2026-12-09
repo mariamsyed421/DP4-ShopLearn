@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { Image, Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { defaultPayment, Payment } from "../data/payment";
+import { userKey } from "../api/user";
 
 // light green when locked
 function inputClass(editing: boolean) {
@@ -22,7 +23,7 @@ export default function PaymentScreen() {
   // Load saved payment info
   useEffect(() => {
     async function load() {
-      const saved = await AsyncStorage.getItem("payment");
+      const saved = await AsyncStorage.getItem(await userKey("payment"));
       if (saved) setPayment(JSON.parse(saved));
     }
     load();
@@ -34,7 +35,7 @@ export default function PaymentScreen() {
   }
 
   async function handleConfirm() {
-    await AsyncStorage.setItem("payment", JSON.stringify(payment));
+    await AsyncStorage.setItem(await userKey("payment"), JSON.stringify(payment));
     router.push("/confirm");
   }
 

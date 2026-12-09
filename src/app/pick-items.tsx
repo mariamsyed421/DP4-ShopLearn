@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Image, Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { products } from "../data/products";
+import { userKey } from "../api/user";
 
 const colors = {
   heading: "#173F27",
@@ -43,13 +44,13 @@ const visibleProducts = showSummary
   }, []);
 
   async function loadSettings() {
-    const savedPrefs = await AsyncStorage.getItem("preferences");
+    const savedPrefs = await AsyncStorage.getItem(await userKey("preferences"));
     if (savedPrefs) {
       const data = JSON.parse(savedPrefs);
       setTextSize(data.textSize || "medium");
     }
 
-    const savedUsual = await AsyncStorage.getItem("usualItems");
+    const savedUsual = await AsyncStorage.getItem(await userKey("usualItems"));
     if (savedUsual) {
       setPicked(JSON.parse(savedUsual));
     }
@@ -61,7 +62,7 @@ const visibleProducts = showSummary
       newPicked = picked.filter((p) => p !== id);
     }
     setPicked(newPicked);
-    await AsyncStorage.setItem("usualItems", JSON.stringify(newPicked));
+    await AsyncStorage.setItem(await userKey("usualItems"), JSON.stringify(newPicked));
   }
 
   function returnToCategories() {

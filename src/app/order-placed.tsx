@@ -6,6 +6,7 @@ import { Image, Pressable, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { moneyToWords, readbackIsOn, speak, stopSpeaking } from "../api/voice";
 import { products } from "../data/products";
+import { userKey } from "../api/user";
 
 export default function OrderPlacedScreen() {
   const insets = useSafeAreaInsets();
@@ -15,7 +16,7 @@ export default function OrderPlacedScreen() {
   // Load the order saved on the confirm screen
   useEffect(() => {
     async function load() {
-      const saved = await AsyncStorage.getItem("lastOrder");
+      const saved = await AsyncStorage.getItem(await userKey("lastOrder"));
       if (saved) {
         const order = JSON.parse(saved);
         setCartIds(order.cartIds);

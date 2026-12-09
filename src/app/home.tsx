@@ -5,6 +5,7 @@ import { useCallback, useState } from "react";
 import { Image, Pressable, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { products } from "../data/products";
+import { userKey } from "../api/user";
 
 export default function HomeScreen() {
   const insets = useSafeAreaInsets();
@@ -29,25 +30,25 @@ export default function HomeScreen() {
   );
 
   async function loadData() {
-    const savedUsual = await AsyncStorage.getItem("usualItems");
+    const savedUsual = await AsyncStorage.getItem(await userKey("usualItems"));
     if (savedUsual) {
       const ids = JSON.parse(savedUsual);
       if (ids.length > 0) setUsualIds(ids);
     }
 
     // cart is saved as a list 
-    const savedCart = await AsyncStorage.getItem("cart");
+    const savedCart = await AsyncStorage.getItem(await userKey("cart"));
     const cart: string[] = savedCart ? JSON.parse(savedCart) : [];
     setCartCount(cart.length);
   }
 
   async function addToCart(id: string, name: string) {
-    const savedCart = await AsyncStorage.getItem("cart");
+    const savedCart = await AsyncStorage.getItem(await userKey("cart"));
     const cart: string[] = savedCart ? JSON.parse(savedCart) : [];
 
     cart.push(id);
 
-    await AsyncStorage.setItem("cart", JSON.stringify(cart));
+    await AsyncStorage.setItem(await userKey("cart"), JSON.stringify(cart));
     setCartCount(cart.length);
 
     // Show the confirmation for 2 seconds

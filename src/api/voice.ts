@@ -2,6 +2,7 @@
 // It uses expo-speech, which is the phone's own voice, so we do not need a key.
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Speech from "expo-speech";
+import { userKey } from "./user";
 
 // How fast each choice talks. 1 is the normal speed.
 // We kept slow and fast close to normal so nothing sounds too slow or too rushed.
@@ -61,7 +62,7 @@ async function findNicestVoice() {
 
 // Looks up the speed the person picked in Preferences (slow, normal or fast)
 async function getSpeed() {
-  const saved = await AsyncStorage.getItem("preferences");
+  const saved = await AsyncStorage.getItem(await userKey("preferences"));
   if (saved) {
     const data = JSON.parse(saved);
     if (data.voiceSpeed && speeds[data.voiceSpeed]) {
@@ -74,7 +75,7 @@ async function getSpeed() {
 // Checks the "Spoken order read back" switch in Preferences.
 // It is on unless the person turned it off.
 export async function readbackIsOn() {
-  const saved = await AsyncStorage.getItem("preferences");
+  const saved = await AsyncStorage.getItem(await userKey("preferences"));
   if (saved) {
     const data = JSON.parse(saved);
     return data.spokenReadback !== false;

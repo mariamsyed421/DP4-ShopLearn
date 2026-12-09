@@ -5,6 +5,7 @@ import { useCallback, useState } from "react";
 import { Image, Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { loadTips, SavedTip } from "../data/tips";
+import { userKey } from "../api/user";
 
 export default function EditTipsScreen() {
   const [textSize, setTextSize] = useState("medium");
@@ -17,7 +18,7 @@ export default function EditTipsScreen() {
   );
 
   async function loadSettings() {
-    const savedPrefs = await AsyncStorage.getItem("preferences");
+    const savedPrefs = await AsyncStorage.getItem(await userKey("preferences"));
     if (savedPrefs) {
       const data = JSON.parse(savedPrefs);
       setTextSize(data.textSize || "medium");

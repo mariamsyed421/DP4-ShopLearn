@@ -1,4 +1,5 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { userKey } from "../api/user";
 
 export type Tip = {
   id: string;
@@ -42,7 +43,7 @@ export const allTips: Tip[] = [
 ];
 
 export async function loadTips(): Promise<SavedTip[]> {
-  const saved = await AsyncStorage.getItem("customTips");
+  const saved = await AsyncStorage.getItem(await userKey("customTips"));
   if (saved) {
     return JSON.parse(saved);
   }
@@ -56,5 +57,5 @@ export async function loadTips(): Promise<SavedTip[]> {
 }
 
 export async function saveTips(tips: SavedTip[]) {
-  await AsyncStorage.setItem("customTips", JSON.stringify(tips));
+  await AsyncStorage.setItem(await userKey("customTips"), JSON.stringify(tips));
 }

@@ -1,6 +1,6 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
-// keeps track of who is signed in so each username gets its own past orders
+// keeps track of who is signed in so each username gets its own saved stuff
 
 // call this when someone signs in or makes an account
 export async function setCurrentUser(username: string) {
@@ -13,8 +13,13 @@ export async function getCurrentUser(): Promise<string> {
   return saved ? saved : "guest";
 }
 
-// each user's orders are saved under their own key, like "orders:demo"
-export async function getOrdersKey(): Promise<string> {
+// each user's data is saved under their own key, like "cart:demo" or "usualItems:demo"
+export async function userKey(name: string): Promise<string> {
   const username = await getCurrentUser();
-  return `orders:${username}`;
+  return `${name}:${username}`;
+}
+
+// orders use the same idea
+export async function getOrdersKey(): Promise<string> {
+  return userKey("orders");
 }

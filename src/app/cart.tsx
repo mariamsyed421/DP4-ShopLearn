@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { Image, Pressable, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { products } from "../data/products";
+import { userKey } from "../api/user";
 
 export default function CartScreen() {
   const insets = useSafeAreaInsets();
@@ -13,7 +14,7 @@ export default function CartScreen() {
 
   useEffect(() => {
     async function loadCart() {
-      const saved = await AsyncStorage.getItem("cart");
+      const saved = await AsyncStorage.getItem(await userKey("cart"));
       setCartIds(saved ? JSON.parse(saved) : []);
     }
     loadCart();
@@ -32,7 +33,7 @@ export default function CartScreen() {
   // Saves the new cart to the screen and to storage
   async function saveCart(newCart: string[]) {
     setCartIds(newCart);
-    await AsyncStorage.setItem("cart", JSON.stringify(newCart));
+    await AsyncStorage.setItem(await userKey("cart"), JSON.stringify(newCart));
   }
 
   // + button: add the id one more time
