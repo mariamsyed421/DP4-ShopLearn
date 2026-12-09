@@ -6,10 +6,11 @@ import {
   useAudioPlayer,
   useAudioPlayerStatus,
   useAudioRecorder,
+  useAudioRecorderState,
 } from "expo-audio";
 import { router, useLocalSearchParams } from "expo-router";
-import { useEffect, useState } from "react";
-import { Alert, Image, Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import { useEffect, useRef, useState } from "react";
+import { Alert, Animated, Image, Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { sendRecording } from "../api/speech_text";
 import { loadTips, SavedTip } from "../data/tips";
@@ -92,7 +93,18 @@ export default function HelpScreen() {
   const [otherAnswer, setOtherAnswer] = useState<{ title: string; answer: string } | null>(null);
   const [searchText, setSearchText] = useState(""); // what the person typed in the search bar
 
-  const recorder = useAudioRecorder(RecordingPresets.HIGH_QUALITY);
+  const recorder = useAudioRecorder({ ...RecordingPresets.HIGH_QUALITY, isMeteringEnabled: true });
+  const recorderState = useAudioRecorderState(recorder, 100); // checks the volume 
+
+  // volume from 0 to 1 to make the pulse
+  const volume = Math.max(0, (recorderState.metering ?? -60) + 60) / 60;
+  const circleSize = 124 + volume * 44;
+
+  // slides the circle size
+  const pulse = useRef(new Animated.Value(134)).current;
+  useEffect(() => {
+    Animated.timing(pulse, { toValue: circleSize, duration: 200, useNativeDriver: true }).start();
+  }, [circleSize]);
 
   const player = useAudioPlayer(null);
   const status = useAudioPlayerStatus(player);
@@ -366,17 +378,25 @@ export default function HelpScreen() {
 
       {/* Mic button */}
       <View className="items-center pt-2" style={{ paddingBottom: insets.bottom + 24 }}>
-        <Pressable onPress={handleMicPress}>
-          <Image
-            source={
-              isListening
-                ? require("../../assets/images/mic-green-active.png")
-                : require("../../assets/images/mic-green-inactive.png")
-            }
-            style={{ width: 130, height: 130 }}
-            resizeMode="contain"
-          />
-        </Pressable>
+        <View className="items-center justify-center" style={{ width: 170, height: 170, margin: -20 }}>
+          {/* pulse circle in active mic */}
+          {isListening && (
+            <Animated.View
+              style={{ position: "absolute", backgroundColor: "#DCEFD8", width: 170, height: 170, borderRadius: 85, transform: [{ scale: Animated.divide(pulse, 170) }] }}
+            />
+          )}
+          <Pressable onPress={handleMicPress}>
+            <Image
+              source={
+                isListening
+                  ? require("../../assets/images/mic-green-active.png")
+                  : require("../../assets/images/mic-green-inactive.png")
+              }
+              style={{ width: 130, height: 130 }}
+              resizeMode="contain"
+            />
+          </Pressable>
+        </View>
         <Text className="text-[24px] font-bold text-[#173F27] mt-3">
           {isListening ? "I’m listening. Tap when done" : "Ask me for help!"}
         </Text>

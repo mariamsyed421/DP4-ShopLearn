@@ -45,13 +45,13 @@ export default function SearchScreen() {
   const [query, setQuery] = useState("");
 
   const recorder = useAudioRecorder({ ...RecordingPresets.HIGH_QUALITY, isMeteringEnabled: true });
-  const recorderState = useAudioRecorderState(recorder, 100); // checks the volume every 100ms
+  const recorderState = useAudioRecorderState(recorder, 100); // checks the volume 
 
-  // volume from 0 (quiet) to 1 (loud), circle grows with it
+  // volume from 0 to 1 to make the pulse
   const volume = Math.max(0, (recorderState.metering ?? -60) + 60) / 60;
-  const circleSize = 150 + volume * 40;
+  const circleSize = 140 + volume * 50;
 
-  // slides the circle to the new size instead of jumping
+  // slides the circle size
   const pulse = useRef(new Animated.Value(150)).current;
   useEffect(() => {
     Animated.timing(pulse, { toValue: circleSize, duration: 200, useNativeDriver: true }).start();
@@ -287,7 +287,7 @@ export default function SearchScreen() {
           /* Mic button */
           <View className="flex-1 items-center justify-center pt-4">
             <View className="items-center justify-center" style={{ width: 190, height: 190, margin: -20 }}>
-              {/* pulse circle while listening */}
+              {/* pulse circle in active mic */}
               {status === "listening" && (
                 <Animated.View
                   style={{ position: "absolute", backgroundColor: "#DCEFD8", width: 190, height: 190, borderRadius: 95, transform: [{ scale: Animated.divide(pulse, 190) }] }}
