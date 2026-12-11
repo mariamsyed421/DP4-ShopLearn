@@ -4,7 +4,7 @@ import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import { Image, Pressable, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { getOrdersKey } from "../api/user";
+import { getOrdersKey, userKey } from "../api/user";
 import { moneyToWords, readbackIsOn, speak, stopSpeaking } from "../api/voice";
 import { defaultPayment, Payment } from "../data/payment";
 import { products } from "../data/products";
@@ -17,7 +17,7 @@ export default function ConfirmScreen() {
   // Load cart and payment info
   useEffect(() => {
     async function load() {
-      const savedCart = await AsyncStorage.getItem("cart");
+      const savedCart = await AsyncStorage.getItem(await userKey("cart"));
       const savedPayment = await AsyncStorage.getItem("payment");
       setCartIds(savedCart ? JSON.parse(savedCart) : []);
       if (savedPayment) setPayment(JSON.parse(savedPayment));
@@ -77,7 +77,7 @@ export default function ConfirmScreen() {
     const orders = savedOrders ? JSON.parse(savedOrders) : [];
     const newOrder = { date: new Date().toISOString(), cartIds, total };
     await AsyncStorage.setItem(ordersKey, JSON.stringify([newOrder, ...orders]));
-    await AsyncStorage.removeItem("cart");
+    await AsyncStorage.removeItem(await userKey("cart"));
     router.replace(`/order-placed?id=${items[0].product.id}`);
   }
 
