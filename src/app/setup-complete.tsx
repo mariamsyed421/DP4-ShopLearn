@@ -3,6 +3,7 @@ import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import { Image, Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { userKey } from "../api/user";
 
 export default function SetupCompleteScreen() {
   const [textSize, setTextSize] = useState("medium");
@@ -16,7 +17,7 @@ export default function SetupCompleteScreen() {
 
   async function loadSettings() {
     const savedPrefs = await AsyncStorage.getItem("preferences");
-    const savedUsual = await AsyncStorage.getItem("usualItems");
+    const savedUsual = await AsyncStorage.getItem(await userKey("usualItems"));
     const savedTips = await AsyncStorage.getItem("customTips");
 
     if (savedPrefs) {

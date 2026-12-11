@@ -6,6 +6,7 @@ import { Image, Pressable, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import ProductFactsSection from "../../components/ProductFactsSection";
 import { products } from "../../data/products";
+import { userKey } from "../../api/user";
 
 export default function ProductScreen() {
   const insets = useSafeAreaInsets();
@@ -23,7 +24,7 @@ export default function ProductScreen() {
   );
 
   async function loadCartCount() {
-    const saved = await AsyncStorage.getItem("cart");
+    const saved = await AsyncStorage.getItem(await userKey("cart"));
     const cart: string[] = saved ? JSON.parse(saved) : [];
     setCartCount(cart.length);
   }
@@ -38,10 +39,10 @@ export default function ProductScreen() {
 
   // Cart is a list of ids
   async function handleAddToCart() {
-    const saved = await AsyncStorage.getItem("cart");
+    const saved = await AsyncStorage.getItem(await userKey("cart"));
     const cart: string[] = saved ? JSON.parse(saved) : [];
     const newItems = Array(quantity).fill(product!.id);
-    await AsyncStorage.setItem("cart", JSON.stringify([...cart, ...newItems]));
+    await AsyncStorage.setItem(await userKey("cart"), JSON.stringify([...cart, ...newItems]));
     setCartCount(cart.length + newItems.length);
 
     // Show the confirmation for 3 seconds

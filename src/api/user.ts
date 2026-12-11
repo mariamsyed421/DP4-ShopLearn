@@ -18,3 +18,9 @@ export async function getOrdersKey(): Promise<string> {
   const username = await getCurrentUser();
   return `orders:${username}`;
 }
+
+// same idea for the cart and usual items, like "cart:demo"
+export async function userKey(name: string): Promise<string> {
+  const username = await getCurrentUser();
+  return `${name}:${username}`;
+}

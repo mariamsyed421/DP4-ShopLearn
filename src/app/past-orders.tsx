@@ -4,7 +4,7 @@ import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import { Alert, Image, Pressable, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { getOrdersKey } from "../api/user";
+import { getOrdersKey, userKey } from "../api/user";
 import { products } from "../data/products";
 
 type Order = { date: string; cartIds: string[]; total: number };
@@ -42,10 +42,10 @@ export default function PastOrdersScreen() {
 
   // put everything from this order back in the cart, then open the cart
   async function reorder(order: Order) {
-    const savedCart = await AsyncStorage.getItem("cart");
+    const savedCart = await AsyncStorage.getItem(await userKey("cart"));
     const cart: string[] = savedCart ? JSON.parse(savedCart) : [];
     const newCart = [...cart, ...order.cartIds];
-    await AsyncStorage.setItem("cart", JSON.stringify(newCart));
+    await AsyncStorage.setItem(await userKey("cart"), JSON.stringify(newCart));
     router.push("/cart");
   }
 
