@@ -238,9 +238,9 @@ export default function AccountSetupScreen() {
                 settings
               </Text>
             </Pressable>
-             <Pressable onPress={handleSignOut} hitSlop={8}>
-            <Text className="mt-4 text-[18px] font-bold underline text-[#2F7A3A] mt-4"
-              style={{textAlign: "center", paddingVertical:12}}>Sign out</Text>
+              <Pressable onPress={handleSignOut} hitSlop={8}>
+              <Text className="mt-4 text-[20px] font-bold underline text-[#E5534B]"
+                style={{textAlign: "center", paddingVertical:12}}>Sign out</Text>
             </Pressable>
           </View>
         </ScrollView>
