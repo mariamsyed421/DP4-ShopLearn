@@ -141,3 +141,5 @@ These fields are already filled in by default on the Sign In screen for demo pur
   ```
   npx expo start -c
   ```
+## Demo Link
+https://youtube.com/shorts/XLcYhCQfMNE?feature=share
