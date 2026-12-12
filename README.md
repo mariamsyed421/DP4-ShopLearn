@@ -17,6 +17,7 @@ To run ShopLearn, users need:
 - Node.js and npm installed.
 - An internet connection for downloading dependencies.
 - A smartphone with Expo Go installed.
+- An iPhone with iOS 16.4 or higher, or an Android phone with Android 7.0 or higher.
 - The smartphone and computer connected to the same Wi-Fi network to run the application through Expo Go.
 
 The application is designed for an iPhone in portrait orientation.
@@ -87,7 +88,7 @@ These fields are already filled in by default on the Sign In screen for demo pur
 3. On the Account set up screen, customize your settings or select **Skip and use default settings**.
 4. Once setup is complete, select **Back to Home** to open the homepage.
 5. Tap the mascot that says **Tap for help** below it to open the Help screen.
-6. Select a saved tip for guidance on shopping tasks, or tap the microphone to ask for help.
+6. Select a saved tip for guidance on shopping tasks, type in the **Tap to search tips** bar, or tap the microphone to ask for help.
 7. When "I'm listening. Tap when done" appears, ask your question and tap the microphone again when finished.
 
 ### Task 2: Search for and Purchase a New Item
@@ -97,7 +98,7 @@ These fields are already filled in by default on the Sign In screen for demo pur
 3. **Search for a Product:** On the homepage, select **Search for something new**.
 4. **Use the Search Feature:** Tap the microphone to speak or select **Type instead** to enter a product name.
 5. **View Product Suggestions:** The mascot displays suggested products. Select Cheerios from the available options.
-6. **View Product Details:** Review the Cheerios image and description, use **+** and **−** to choose quantity, then select **Add to cart**.
+6. **View Product Details:** Review the Cheerios image and description, tap **Nutrition Facts** or **Allergens** to see more information, use **+** and **−** to choose quantity, then select **Add to cart**.
 7. **Review Your Cart:** Check the product, quantity, and total price. Use **+** or **−** to adjust the quantity, then select **Checkout**.
 8. **Review Payment Details:** Check the displayed payment information and delivery address, then select **Confirm**.
 9. **Confirm Your Order:** The mascot shows your items and total and asks if it's correct. Select **Yes, place order** or **No, go back**.
@@ -114,6 +115,8 @@ These fields are already filled in by default on the Sign In screen for demo pur
 7. **Complete Account Setup:** Return to Account set up and select **Done** to finish, or **Skip and use default settings** to keep the defaults.
 8. **Open the Homepage:** Review the setup confirmation and select **Back to Home** to start using ShopLearn.
 
+To sign out, tap **Account settings** on the homepage, then tap **Sign out** at the bottom and confirm.
+
 ## Main Features
 
 - **Product Categories:** Products are organized into Grocery, Household, Health, and Other categories, making it easier for users to find items.
@@ -123,6 +126,8 @@ These fields are already filled in by default on the Sign In screen for demo pur
 - **Account Personalization:** Users can customize their usual items, preferences, and tips during account setup.
 - **Saved Tips:** Users can access helpful instructions for common tasks, including searching for products, adding items to the cart, and checking out.
 - **Order Confirmation:** Users can review their order and payment details before placing an order and receive a confirmation message afterward.
+- **Product Facts:** Product pages have dropdowns for Nutrition Facts, Allergens, and Drug Facts.
+- **Separate Accounts:** Each account has its own past orders, cart, and usual items.
 
 ## Limitations
 
@@ -130,6 +135,9 @@ These fields are already filled in by default on the Sign In screen for demo pur
 - All data (account, cart, orders, tips) is saved only in AsyncStorage on the phone, not to any database.
 - Products, prices, and payments are all mock data. No real orders exist.
 - Voice search requires an ElevenLabs API key and internet connection, but you can still search by typing without it.
+- Preferences, payment info, and tips are shared between accounts on the same phone.
+- Nutrition, allergen, and drug facts are mock data.
+- The app has 42 products, so if there is no exact match, search shows related items instead.
 
 ## Troubleshooting
 
@@ -138,6 +146,10 @@ These fields are already filled in by default on the Sign In screen for demo pur
   npx expo start --tunnel
   ```
 - If the app is showing incorrect information, clear the cache:
+  ```
+  npx expo start -c
+  ```
+- If voice search always says "I didn't catch that," make sure the `.env` file is in the main project folder, then restart:
   ```
   npx expo start -c
   ```
